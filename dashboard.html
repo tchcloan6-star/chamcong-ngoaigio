@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Theo dõi chấm công ngoài giờ</title>
+<title>Theo dõi chấm công 16-18h</title>
 <link rel="stylesheet" href="app.css">
 <style>
 .recent-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -12,7 +12,6 @@
 .recent-table tr:hover td{background:#eff6ff}
 .recent-table .stt{width:30px;text-align:center;color:#94a3b8}
 .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
-.s7{background:#fef3c7;color:#92400e}
 .s16{background:#dbeafe;color:#1e40af}
 .kpi{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .kpi .box{flex:1;min-width:120px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px;text-align:center}
@@ -24,8 +23,8 @@
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-  <div class="mark">NG</div>
-  <div><h1>Theo dõi chấm công</h1><div class="sub" id="upd">Đang tải…</div></div>
+  <div class="mark">16</div>
+  <div><h1>Theo dõi chấm công 16-18h</h1><div class="sub" id="upd">Đang tải…</div></div>
 </div></div>
 
 <div class="wrap">
@@ -108,10 +107,9 @@ function render(d){
   var lastGroup='';
   var html='';
   rows.forEach(function(r,i){
-    var group=r.ca+'|'+r.boPhan;
+    var group=r.boPhan;
     if(group!==lastGroup){
-      var tag=r.ca==='THU7'?'<span class="tag s7">Thứ 7</span>':'<span class="tag s16">16-18h</span>';
-      html+='<tr class="group-head"><td colspan="5">'+tag+' <b>'+esc(r.boPhan)+'</b></td></tr>';
+      html+='<tr class="group-head"><td colspan="5"><span class="tag s16">16-18h</span> <b>'+esc(r.boPhan)+'</b></td></tr>';
       lastGroup=group;
     }
     html+='<tr>'+
