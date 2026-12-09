@@ -104,6 +104,19 @@ function render(d){
   }
   document.getElementById('emRecent').style.display='none';
 
+  // --- Detect duplicates: same HoTen + same Ngay + same BoPhan ---
+  var dupMap={};
+  rows.forEach(function(r){
+    var ngay='';
+    if(r.thoiGian){
+      try{ var dt=new Date(r.thoiGian); ngay=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate(); }catch(e){}
+    }
+    var key=(r.hoten||'').trim().toLowerCase()+'|'+ngay+'|'+(r.boPhan||'').trim().toLowerCase();
+    dupMap[key]=(dupMap[key]||0)+1;
+  });
+  // Mark rows where count > 1
+  var dupSeen={};
+
   var lastGroup='';
   var html='';
   rows.forEach(function(r,i){
@@ -112,12 +125,27 @@ function render(d){
       html+='<tr class="group-head"><td colspan="5"><span class="tag s16">16-18h</span> <b>'+esc(r.boPhan)+'</b></td></tr>';
       lastGroup=group;
     }
-    html+='<tr>'+
+    var ngay='';
+    if(r.thoiGian){
+      try{ var dt=new Date(r.thoiGian); ngay=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate(); }catch(e){}
+    }
+    var key=(r.hoten||'').trim().toLowerCase()+'|'+ngay+'|'+(r.boPhan||'').trim().toLowerCase();
+    var isDup=dupMap[key]>1;
+    var dupNote='';
+    if(isDup){
+      dupSeen[key]=(dupSeen[key]||0)+1;
+      dupNote='<span style="color:#dc2626;font-weight:600">⚠ Đã nhập lần '+dupSeen[key]+'/'+dupMap[key]+'</span>';
+    }
+    var ghiChu=esc(r.ghiChu||'');
+    var cellNote=isDup ? dupNote+(ghiChu?' · '+ghiChu:'') : ghiChu;
+    var trStyle=isDup?' style="background:#fef2f2"':'';
+
+    html+='<tr'+trStyle+'>'+
       '<td class="stt">'+(i+1)+'</td>'+
       '<td>'+fmtTime(r.thoiGian)+'</td>'+
       '<td><b>'+esc(r.hoten)+'</b></td>'+
       '<td>'+esc(r.loai)+'</td>'+
-      '<td style="color:#64748b;font-size:12px">'+esc(r.ghiChu||'')+'</td>'+
+      '<td style="font-size:12px">'+cellNote+'</td>'+
     '</tr>';
   });
   tb.innerHTML=html;
