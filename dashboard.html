@@ -131,14 +131,19 @@ function render(d){
     }
     var key=(r.hoten||'').trim().toLowerCase()+'|'+ngay+'|'+(r.boPhan||'').trim().toLowerCase();
     var isDup=dupMap[key]>1;
+    var isSunday=false;
+    if(r.thoiGian){ try{ isSunday=new Date(r.thoiGian).getDay()===0; }catch(e){} }
     var dupNote='';
     if(isDup){
       dupSeen[key]=(dupSeen[key]||0)+1;
       dupNote='<span style="color:#dc2626;font-weight:600">⚠ Đã nhập lần '+dupSeen[key]+'/'+dupMap[key]+'</span>';
     }
+    var sunNote=isSunday?'<span style="color:#dc2626;font-weight:600">⚠ Chủ nhật</span>':'';
     var ghiChu=esc(r.ghiChu||'');
-    var cellNote=isDup ? dupNote+(ghiChu?' · '+ghiChu:'') : ghiChu;
-    var trStyle=isDup?' style="background:#fef2f2"':'';
+    var parts=[dupNote,sunNote,ghiChu].filter(function(x){return x;});
+    var cellNote=parts.join(' · ');
+    var flagged=isDup||isSunday;
+    var trStyle=flagged?' style="background:#fef2f2"':'';
 
     html+='<tr'+trStyle+'>'+
       '<td class="stt">'+(i+1)+'</td>'+

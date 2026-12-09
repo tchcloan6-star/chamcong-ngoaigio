@@ -19,7 +19,8 @@
   <div class="meta">
     <div class="field">
       <label class="req">Ngày làm việc</label>
-      <input type="date" id="ngay">
+      <input type="date" id="ngay" onchange="checkSunday()">
+      <div id="sundayWarn" style="display:none;background:#fef2f2;border:1px solid #fca5a5;color:#dc2626;padding:8px 12px;border-radius:8px;margin-top:6px;font-size:13px;font-weight:600">⚠ Chủ nhật — không chấm 16-18h. Dữ liệu sẽ bị đánh dấu loại khi tổng kết.</div>
     </div>
     <div class="two">
       <div class="field">
@@ -66,6 +67,7 @@ function init(){
 
   document.getElementById('bpName').textContent=BP;
   document.getElementById('caName').textContent=DATA.ca.C1618.label;
+  checkSunday();
   renderSingle();
 }
 
@@ -181,6 +183,12 @@ document.getElementById('btnSend').onclick=async function(){
   b.disabled=false; b.textContent='Gửi chấm công';
 };
 
+function checkSunday(){
+  var d=document.getElementById('ngay').value;
+  var warn=document.getElementById('sundayWarn');
+  if(d){ var day=new Date(d+'T00:00:00').getDay(); warn.style.display=(day===0)?'block':'none'; }
+  else { warn.style.display='none'; }
+}
 function v(id){return document.getElementById(id).value;}
 function toast(ok,t){var el=document.getElementById('toast');el.className='toast '+(ok?'ok':'err');el.textContent=t;window.scrollTo(0,0);}
 function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
