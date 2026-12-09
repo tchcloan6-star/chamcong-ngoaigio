@@ -168,7 +168,9 @@ document.getElementById('btnSend').onclick=async function(){
     if(res.ok){
       var msg='Đã gửi '+res.soDiLam+' người. ✓';
       if(res.daXoaCu>0) msg+=' (đã thay thế '+res.daXoaCu+' dòng cũ)';
+      msg+=' — Đang chuyển sang trang theo dõi...';
       toast(true, msg);
+      setTimeout(function(){ window.location.href='dashboard.html'; }, 1500);
     } else {
       toast(false, res.msg||'Lỗi không xác định');
     }
