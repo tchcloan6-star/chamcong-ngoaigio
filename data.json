@@ -919,16 +919,10 @@
     "khoa": "PTHM"
    },
    {
-    "manv": "NV00290",
+    "manv": "NV0276",
     "hoten": "Thái Phước Tài",
     "chucvu": "Điều dưỡng",
     "khoa": "PTHM"
-   },
-   {
-    "manv": "NV0121",
-    "hoten": "Nguyễn Thị Tâm",
-    "chucvu": "Bác sĩ",
-    "khoa": "KHTH"
    },
    {
     "manv": "NV0283",
@@ -945,7 +939,7 @@
    {
     "manv": "NV00163",
     "hoten": "Nguyễn Thị Tâm",
-    "chucvu": "Nhân viên",
+    "chucvu": "Bác sĩ",
     "khoa": "HTQT"
    }
   ],

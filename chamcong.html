@@ -90,9 +90,38 @@ function renderSingle(){
 
   if(!list.length) html+='<div class="empty">Bộ phận này chưa có người trong ca.</div>';
 
+  // --- Nhập thêm người ngoài danh sách ---
+  html+='<div style="margin-top:16px;padding:12px;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px">';
+  html+='<div style="font-weight:600;font-size:14px;color:#92400e;margin-bottom:8px">+ Thêm người chưa có trong danh sách</div>';
+  html+='<div id="extraList"></div>';
+  html+='<button type="button" id="btnAddExtra" style="margin-top:6px;padding:6px 14px;background:#f59e0b;color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer">+ Thêm người</button>';
+  html+='</div>';
+
   var box=document.getElementById('sections');
   box.innerHTML=html;
   attachEvents(box);
+
+  // Extra person logic
+  var extraCount=0;
+  document.getElementById('btnAddExtra').onclick=function(){
+    extraCount++;
+    var key='extra_'+extraCount;
+    var div=document.createElement('div');
+    div.className='person on';
+    div.dataset.key=key;
+    div.style.background='#fef3c7';
+    div.style.borderLeft='3px solid #f59e0b';
+    div.innerHTML=
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px">'+
+        '<span style="color:#92400e;font-weight:600;font-size:12px">Chưa có tên trong DS</span>'+
+        '<input type="text" class="extra-hoten" data-key="'+key+'" placeholder="Họ tên *" style="flex:1;min-width:140px;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px">'+
+        '<input type="text" class="extra-chucvu" data-key="'+key+'" placeholder="Chức vụ" style="width:90px;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px">'+
+        '<input type="text" class="extra-khoa" data-key="'+key+'" placeholder="Khoa" style="width:80px;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px">'+
+        '<button type="button" class="extra-remove" data-key="'+key+'" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer">Xóa</button>'+
+      '</div>';
+    document.getElementById('extraList').appendChild(div);
+    div.querySelector('.extra-remove').onclick=function(){ div.remove(); };
+  };
 }
 
 /* ===== Person card HTML — loại cố định "Ng 16-18h" ===== */
@@ -154,6 +183,17 @@ document.getElementById('btnSend').onclick=async function(){
     return {manv:p.manv,hoten:p.hoten,chucvu:p.chucvu,khoa:p.khoa,
             loai:loai, diLam:row.classList.contains('on'), ghiChu:note};
   }).filter(function(r){ return r.diLam; });
+
+  // Gom người ngoài danh sách
+  document.querySelectorAll('#extraList .person').forEach(function(div){
+    var k=div.dataset.key;
+    var ht=div.querySelector('.extra-hoten[data-key="'+k+'"]').value.trim();
+    if(!ht) return;
+    var cv=div.querySelector('.extra-chucvu[data-key="'+k+'"]').value.trim();
+    var kh=div.querySelector('.extra-khoa[data-key="'+k+'"]').value.trim();
+    rows.push({manv:'',hoten:ht,chucvu:cv,khoa:kh,
+      loai:'Ng 16-18h', diLam:true, ghiChu:'[Chưa có tên trong DS]'});
+  });
 
   if(!rows.length){
     b.disabled=false; b.textContent='Gửi chấm công';

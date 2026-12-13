@@ -139,11 +139,13 @@ function render(d){
       dupNote='<span style="color:#dc2626;font-weight:600">⚠ Đã nhập lần '+dupSeen[key]+'/'+dupMap[key]+'</span>';
     }
     var sunNote=isSunday?'<span style="color:#dc2626;font-weight:600">⚠ Chủ nhật</span>':'';
-    var ghiChu=esc(r.ghiChu||'');
-    var parts=[dupNote,sunNote,ghiChu].filter(function(x){return x;});
+    var isNgoaiDS=(r.ghiChu||'').indexOf('[Chưa có tên trong DS]')>=0;
+    var ngoaiNote=isNgoaiDS?'<span style="color:#d97706;font-weight:600">⚠ Chưa có tên trong DS</span>':'';
+    var ghiChu=esc((r.ghiChu||'').replace('[Chưa có tên trong DS]','').trim());
+    var parts=[dupNote,sunNote,ngoaiNote,ghiChu].filter(function(x){return x;});
     var cellNote=parts.join(' · ');
-    var flagged=isDup||isSunday;
-    var trStyle=flagged?' style="background:#fef2f2"':'';
+    var flagged=isDup||isSunday||isNgoaiDS;
+    var trStyle=flagged?' style="background:'+(isNgoaiDS&&!isDup&&!isSunday?'#fffbeb':'#fef2f2')+'"':'';
 
     html+='<tr'+trStyle+'>'+
       '<td class="stt">'+(i+1)+'</td>'+
